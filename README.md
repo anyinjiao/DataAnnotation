@@ -9,7 +9,7 @@ Both tools follow the same annotation logic and output format.
 <p align="center">
   <img src="figure1.png" width="600"/><br/>
   <b>Local communication-based annotation tools</b><br/><br/>
-
+<p align="center">
   <img src="Video_Project_2_V1.gif" width="600"/><br/>
   <b>Mobile annotation tool based on server communication</b>
 </p>
