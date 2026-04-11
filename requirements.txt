@@ -1,0 +1,10 @@
+numpy
+scipy
+scikit-image
+matplotlib
+PyQt5
+sip
+opencv-contrib-python
+pyyaml
+torch
+flask

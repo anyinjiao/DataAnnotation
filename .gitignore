@@ -1,0 +1,37 @@
+<<<<<<< HEAD
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+env/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Outputs / cache
+outputs/
+ann/
+*.npy
+*.npz
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+logs/
+
+scripts/*.pt
+
+=======
+﻿venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+DATA_ROOT
+>>>>>>> local_backup

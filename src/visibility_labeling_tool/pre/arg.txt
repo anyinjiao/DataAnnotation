@@ -1,0 +1,56 @@
+python hdr_reproduction_system.py render ^
+  --rgb_real .\data\scene_rgb.png ^
+  --lum_real .\data\scene_lum.tiff ^
+  --display_calib .\calibration\display_calib.json ^
+  --color_calib .\calibration\color_calib.json ^
+  --homography .\calibration\homography.npz ^
+  --outdir .\render\scene1
+
+python hdr_reproduction_system.py geom_calib ^
+    --cam_img calibration/4_rgb.png ^
+    --out calibration/homography.npz
+
+python hdr_reproduction_system.py lum_calib ^
+    --img_dir calibration/lum_meas ^
+    --out calibration/display_calib.json ^
+    --step 32
+import cv2
+from hdr_reproduction_system import warp_back
+
+img = cv2.imread("calibration/color_patches_cam.png")
+# 输出尺寸与patch一致
+res = warp_back(img,
+                "calibration/homography.npz",
+                (0,0,3840,2160),
+                3840,2160)
+
+cv2.imwrite("calibration/color_patches_cam_warped.png", res)
+print("saved warped image")
+
+python hdr_reproduction_system.py color_calib ^
+    --patch_img calibration/color_patches_4k.png ^
+    --captured_img calibration/color_patches_cam_warped.png ^
+    --rows 4 ^
+    --cols 6 ^
+    --display_calib calibration/display_calib.json ^
+    --out calibration/color_calib.json
+
+python hdr_reproduction_system.py render ^
+    --rgb_real data/1_rgb.png ^
+    --lum_real data/1_lum.tiff ^
+    --display_calib calibration/display_calib.json ^
+    --color_calib calibration/color_calib.json ^
+    --homography calibration/homography.npz ^
+    --outdir render/scene1
+
+python hdr_reproduction_system.py render ^
+    --rgb_real data/CHM_20251201_215353_color_rgb_clip.png ^
+    --lum_real data/CHM_20251201_215353_luminance.tiff ^
+    --display_calib calibration/display_calib.json ^
+    --color_calib calibration/color_calib.json ^
+    --homography calibration/homography.npz ^
+    --t 0.3 ^
+    --p 0.9 ^
+    --q 1.2 ^
+    --outdir render/CHM_20251201_215353
+

@@ -1,0 +1,14 @@
+{
+    "image_source": "D:\\Visibility Labeling Tool\\read\\LMK_Images_30_10\\Zichen\\LMK_Static\\out_all\\CHM_20251201_215353_color_rgb_clip.png",
+    "output_image": "output\\CHM_20251201_215353_color_rgb_clip_tuned_20251208_153104.png",
+    "contrast": 0.5,
+    "gamma": 1.0,
+    "channel_scale": {
+        "L": 0.7,
+        "u": 1.0,
+        "v": 1.0,
+        "Shadow p ": 0.6,
+        "Highlight q": 10.0,
+        "Mid threshold": 0.1
+    }
+}

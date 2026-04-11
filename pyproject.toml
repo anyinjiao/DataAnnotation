@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visibility-labeling-tool"
+version = "0.1.0"
+description = "A visibility labeling tool with perceptual superpixels, PyQt GUI, and refinement utilities."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+  "numpy",
+  "scipy",
+  "scikit-image",
+  "matplotlib",
+  "PyQt5",
+  "sip",
+  "opencv-contrib-python",
+  "pyyaml"
+]
+
+[project.optional-dependencies]
+torch = ["torch"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+visibility-labeling-tool-gui = "visibility_labeling_tool.gui.app:main"
+visibility-labeling-tool-refine = "visibility_labeling_tool.refine.refine_visibility_continuous:cli"
+visibility-labeling-tool-cg = "visibility_labeling_tool.refine.aniso_laplacian_cg:main"

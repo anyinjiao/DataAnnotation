@@ -1,0 +1,18 @@
+{
+    "image_source": "D:\\Visibility Labeling Tool\\read\\LMK_Images_30_10\\Zichen\\LMK_Static\\data\\out_all\\CHM_20251201_215353_color_rgb_clip.png",
+    "output_image": "output\\CHM_20251201_215353_color_rgb_clip_tuned_20251211_131253.png",
+    "contrast": 1.0,
+    "exposure": 1.0,
+    "tone_mapping": "Reinhard",
+    "channel_scale": {
+        "L": 1.0,
+        "u": 1.0,
+        "v": 1.0,
+        "B": 1.0,
+        "G": 1.0,
+        "R": 1.0,
+        "Shadow p": 0.8,
+        "Highlight q": 1.2,
+        "Mid threshold": 0.5
+    }
+}
