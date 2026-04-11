@@ -6,7 +6,10 @@ This project provides **two superpixel-based annotation tools** for continuous n
 - **Web Tool (HTML5 / JS)** – touch-optimised interface for tablet (iPad) annotation via a local server
 
 Both tools follow the same annotation logic and output format.
-
+<p align="center">
+  <img src="figure1.png" width="600"/>
+  <img src="Video_Project_2_V1.gif" width="600"/>
+</p>
 ### Run the Labeling Tool(Desktop)
 ```
 cd scripts 
